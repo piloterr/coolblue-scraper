@@ -222,11 +222,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `url` | string |  |
 | `cons[]` | object[] |  |
 | `cons[].text` | string |  |
-| `cons[].title` | object |  |
+| `cons[].title` | null |  |
 | `name` | string |  |
 | `pros[]` | object[] |  |
 | `pros[].text` | string |  |
-| `pros[].title` | object |  |
+| `pros[].title` | null |  |
 | `brand` | string |  |
 | `price` | integer |  |
 | `images` | string[] |  |
@@ -404,7 +404,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
-| `pagination.total_results` | object |  |
+| `pagination.total_results` | null |  |
 
 ## Code examples in other languages
 
