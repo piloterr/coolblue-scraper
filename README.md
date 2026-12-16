@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Coolblue Product API](#coolblue-product-api) | `/v2/coolblue/product` | 1 | Read one Coolblue product by article id or product URL, in the region of that shop. |
-| [Coolblue Search API](#coolblue-search-api) | `/v2/coolblue/search` | 1 | Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl or de. Page through product cards. |
+| [Coolblue Product API](#coolblue-product-api) | `/v2/coolblue/product` | 100 | Read one Coolblue product by article id or product URL, in the region of that shop. |
+| [Coolblue Search API](#coolblue-search-api) | `/v2/coolblue/search` | 100 | Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl or de. Page through product cards. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Coolblue product by article id or product URL, in the region of that shop.
 
-`GET | POST https://api.piloterr.com/v2/coolblue/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/coolblue/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -248,7 +248,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl or de. Page through product cards.
 
-`GET | POST https://api.piloterr.com/v2/coolblue/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/coolblue/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -448,7 +448,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/coolblue/product` **1**, `/v2/coolblue/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/coolblue/product` **100**, `/v2/coolblue/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Coolblue API return?
 
