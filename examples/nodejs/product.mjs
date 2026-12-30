@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html",
+  "query": "https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/coolblue/product?${params}`, {

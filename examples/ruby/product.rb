@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/coolblue/product")
-uri.query = URI.encode_www_form('query' => 'https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html')
+uri.query = URI.encode_www_form('query' => 'https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

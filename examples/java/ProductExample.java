@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html");
+        String query = "query=" + enc("https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/coolblue/product?" + query))

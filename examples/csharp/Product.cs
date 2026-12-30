@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html");
+    "query=" + Uri.EscapeDataString("https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/coolblue/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

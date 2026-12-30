@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Coolblue Scraper API by Piloterr – scrape Coolblue data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=coolblue-scraper"><img src="images/banner.png" alt="Coolblue Scraper API by Piloterr – scrape Coolblue data as JSON" width="100%"></a>
 </p>
 
 # Coolblue Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=coolblue-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Coolblue Scraper API** lets you extract public data from Coolblue as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Coolblue Product API** — Read one Coolblue product by article id or product URL, in the region of that shop.
-- **Coolblue Search API** — Search Coolblue with a product keyword.
+- **Coolblue Product API** — Read one Coolblue product by article number or URL: price, stock, rating, images, pros and cons, specifications and box contents.
+- **Coolblue Search API** — Search Coolblue in Belgium, the Netherlands or Germany and get product cards with price, stock, rating, highlights and images.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Coolblue Product API](#coolblue-product-api) | `/v2/coolblue/product` | 100 | Read one Coolblue product by article id or product URL, in the region of that shop. |
-| [Coolblue Search API](#coolblue-search-api) | `/v2/coolblue/search` | 100 | Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl or de. Page through product cards. |
+| [Coolblue Product API](#coolblue-product-api) | `/v2/coolblue/product` | 100 | Read one Coolblue product by article number or URL |
+| [Coolblue Search API](#coolblue-search-api) | `/v2/coolblue/search` | 100 | Search Coolblue in Belgium, the Netherlands or Germany and get product cards with price, stock, rating, highlights and images. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=coolblue-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Coolblue Product API
 
-Read one Coolblue product by article id or product URL, in the region of that shop.
+Read one Coolblue product by article number or URL: price, stock, rating, images, pros and cons, specifications and box contents.
 
 `GET | POST https://api.piloterr.com/v2/coolblue/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Read one Coolblue product by article id or product URL, in the region of that sh
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Product link, or the article number. |
-| `region` | string | — | Shop for a bare article number. |
+| `query` | string | ✅ | A Coolblue product URL or article number. A search URL is rejected. |
+| `region` | string | — | Shop used for a bare article number. A full product URL picks the shop itself. |
 
 ### Python example
 
@@ -69,7 +69,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/coolblue/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html",
+        "query": "https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html",
     },
     timeout=120,
 )
@@ -87,12 +87,12 @@ type CoolblueProduct = {
   url?: string;
   cons?: {
     text?: string;
-    title?: unknown;
+    title?: string;
   }[];
   name?: string;
   pros?: {
     text?: string;
-    title?: unknown;
+    title?: string;
   }[];
   brand?: string;
   price?: number;
@@ -109,7 +109,7 @@ type CoolblueProduct = {
   description?: string;
   availability?: string;
   review_count?: number;
-  included_note?: string;
+  included_note?: unknown;
   price_display?: string;
   specifications?: {
     name?: string;
@@ -121,7 +121,7 @@ type CoolblueProduct = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html",
+  "query": "https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/coolblue/product?${params}`, {
@@ -142,7 +142,7 @@ POST https://api.piloterr.com/v2/coolblue/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html"}
+{"query": "https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html"}
 ```
 </details>
 
@@ -152,65 +152,65 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "sku": "905648",
-  "url": "https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html",
+  "sku": "954607",
+  "url": "https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html",
   "cons": [
     {
-      "text": "Je vouwt de koptelefoon niet compact op.",
-      "title": null
+      "text": "zonder stoomfunctie bereid je ingrediënten alleen met hete lucht, dus stoom je niets in deze airfryer.",
+      "title": "Geen stoomfunctie"
     }
   ],
-  "name": "Sony WH-1000XM5 Zwart",
+  "name": "Philips Airfryer XL 3000 Serie NA332/00",
   "pros": [
     {
-      "text": "Dankzij de topklasse noise cancelling wordt omgevingsgeluid sterk gedempt.",
-      "title": null
+      "text": "dankzij de krachtige en snellere luchtverdeling van RapidAir Plus garen je gerechten beter en sneller.",
+      "title": "Sneller krokant"
     },
     {
-      "text": "Met de Sony Headphones Connect app personaliseer je het geluid via een equalizer.",
-      "title": null
+      "text": "door de grote inhoud maak je frietjes voor 3 tot 4 personen.",
+      "title": "Voor 3 tot 4 personen"
     }
   ],
-  "brand": "Sony",
-  "price": 249,
+  "brand": "Philips",
+  "price": 131,
   "images": [
-    "https://image.coolblue.nl/500x500/products/1755757",
-    "https://image.coolblue.nl/480x360/products/1755757"
+    "https://image.coolblue.nl/500x500/products/2110016",
+    "https://image.coolblue.nl/480x360/products/2110016"
   ],
-  "rating": 8.8,
-  "region": "be",
+  "rating": 8.9,
+  "region": "nl",
   "currency": "EUR",
   "language": "nl",
   "condition": "new",
-  "image_url": "https://image.coolblue.nl/500x500/products/1755757",
+  "image_url": "https://image.coolblue.nl/500x500/products/2110016",
   "in_the_box": [
-    "Handleiding ( 3.02 MB)",
-    "Opberghoes (hardcase)"
+    "Handleiding ( 8.26 MB)",
+    "Grillrooster"
   ],
-  "product_id": "905648",
+  "product_id": "954607",
   "breadcrumbs": [
-    "Portable audio",
-    "Koptelefoons"
+    "Kleine keukenapparatuur",
+    "Friteuses"
   ],
-  "description": "De Sony WH-1000XM5 Zwart is een draadloze koptelefoon met topklasse noise cancelling. Dankzij de 2 noise cancelling processors dempt de k…",
+  "description": "Bak krokante gerechten met de Philips Airfryer XL 3000 Serie NA332/00. Deze friteuse bakt alleen met hete lucht en heeft geen stoomfuncti…",
   "availability": "in_stock",
-  "review_count": 404,
-  "included_note": "Geen oplader meegeleverd",
-  "price_display": "249,00 €",
+  "review_count": 87,
+  "included_note": null,
+  "price_display": "131,00 €",
   "specifications": [
     {
       "name": "Artikelnummer",
       "group": "Product",
-      "value": "905648"
+      "value": "954607"
     },
     {
       "name": "Fabrikantcode",
       "group": "Product",
-      "value": "WH1000XM5B.CE7"
+      "value": "NA332/00"
     }
   ],
-  "manufacturer_code": "WH1000XM5B.CE7",
-  "availability_label": "Morgen geleverd"
+  "manufacturer_code": "NA332/00",
+  "availability_label": "Op voorraad"
 }
 ```
 
@@ -218,35 +218,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `sku` | string |  |
-| `url` | string |  |
-| `cons[]` | object[] |  |
+| `sku` | string | Article number from the specification table, else product_id. |
+| `url` | string | Product page URL. |
+| `cons[]` | object[] | Drawbacks listed by Coolblue: title (may be null) and text. |
 | `cons[].text` | string |  |
-| `cons[].title` | null |  |
-| `name` | string |  |
-| `pros[]` | object[] |  |
+| `cons[].title` | string |  |
+| `name` | string | Product name. |
+| `pros[]` | object[] | Strengths listed by Coolblue: title (may be null) and text. |
 | `pros[].text` | string |  |
-| `pros[].title` | null |  |
-| `brand` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `rating` | number |  |
-| `region` | string |  |
-| `currency` | string |  |
-| `language` | string |  |
-| `condition` | string |  |
-| `image_url` | string |  |
-| `in_the_box` | string[] |  |
-| `product_id` | string |  |
-| `breadcrumbs` | string[] |  |
-| `description` | string |  |
-| `availability` | string |  |
-| `review_count` | integer |  |
-| `included_note` | string |  |
+| `pros[].title` | string |  |
+| `brand` | string | Brand. |
+| `price` | integer | Price as a number. |
+| `images` | string[] | Image URLs found on the page. |
+| `rating` | number | Review score printed on the product page. |
+| `region` | string | Shop country: be, nl or de. |
+| `currency` | string | Currency code of the price. |
+| `language` | string | Page language. |
+| `condition` | string | Condition of the offer, such as new. |
+| `image_url` | string | First image URL. |
+| `in_the_box` | string[] | Items delivered with the product. |
+| `product_id` | string | Coolblue article number. |
+| `breadcrumbs` | string[] | Category path. |
+| `description` | string | Product description text. |
+| `availability` | string | Stock status, such as in_stock or sold_out. |
+| `review_count` | integer | Number of reviews. |
+| `included_note` | null | Note about what is not supplied, such as a missing charger. |
 
 ## Coolblue Search API
 
-Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl or de. Page through product cards.
+Search Coolblue in Belgium, the Netherlands or Germany and get product cards with price, stock, rating, highlights and images.
 
 `GET | POST https://api.piloterr.com/v2/coolblue/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -254,9 +254,9 @@ Search Coolblue with a product keyword. Region defaults to Belgium. Also use nl 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search words, or a Coolblue listing link. |
+| `query` | string | ✅ | Search words, or a Coolblue listing link. A product link is rejected. |
 | `page` | number | — | Page number, from 1. |
-| `region` | string | — | Shop, when query is words rather than a full link. |
+| `region` | string | — | Shop to search when query is words: be (Belgium, Dutch, default), nl (Netherlands), de (Germany), be-fr (Belgium, French). be-en, nl-en and de-en open the English pages. With a full link, the address picks the shop. |
 
 ### Python example
 
@@ -299,14 +299,19 @@ type CoolblueSearch = {
     availability?: string;
     pickup_label?: string;
     review_count?: number;
+    included_note?: string;
     price_display?: string;
+    second_chance_url?: string;
+    second_chance_label?: string;
+    second_chance_price?: number;
+    second_chance_price_display?: string;
   }[];
   pagination?: {
-    next?: string;
+    next?: unknown;
     page?: number;
     per_page?: number;
     total_pages?: number;
-    total_results?: unknown;
+    total_results?: number;
   };
 };
 
@@ -344,36 +349,66 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "sku": "898247",
-      "url": "https://www.coolblue.be/nl/product/898247/bluebuilt-usb-c-naar-usb-c-kabel-1-5m-kevlar-zwart.html",
-      "name": "BlueBuilt Usb C naar Usb C kabel 1,5m Kevlar Zwart",
-      "price": 29.99,
+      "sku": "905648",
+      "url": "https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html",
+      "name": "Sony WH-1000XM5 Zwart",
+      "price": 259,
       "images": [
-        "https://image.coolblue.be/transparent/max/320xauto/products/2057932",
-        "https://image.coolblue.be/500x500/products/2057932"
+        "https://image.coolblue.be/transparent/max/320xauto/products/1755757",
+        "https://image.coolblue.be/500x500/products/1755757"
       ],
       "rating": 8.7,
       "region": "be",
       "currency": "EUR",
       "language": "nl",
-      "image_url": "https://image.coolblue.be/transparent/max/320xauto/products/2057932",
+      "image_url": "https://image.coolblue.be/transparent/max/320xauto/products/1755757",
       "highlights": [
-        "Onze keuze voor een extra stevige kabel voor je smartphone",
-        "Kabellengte 1,5 m"
+        "Over ear",
+        "30 uur batterijduur"
       ],
-      "product_id": "898247",
+      "product_id": "905648",
       "availability": "in_stock",
       "pickup_label": "Nog sneller op te halen in 11 Coolblue-winkels",
-      "review_count": 25,
-      "price_display": "29,99 €"
+      "review_count": 406,
+      "included_note": "Geen oplader meegeleverd",
+      "price_display": "259,00 €",
+      "second_chance_url": "https://www.coolblue.be/nl/product-tweedekans/905648",
+      "second_chance_label": "Voordelige Tweedekans van Sony WH-1000XM5 Zwart",
+      "second_chance_price": 228,
+      "second_chance_price_display": "228,00 €"
+    },
+    {
+      "sku": "924585",
+      "url": "https://www.coolblue.be/nl/product/924585/sony-wh-1000xm5-blauw.html",
+      "name": "Sony WH-1000XM5 Blauw",
+      "price": 259,
+      "images": [
+        "https://image.coolblue.be/transparent/max/320xauto/products/1904275",
+        "https://image.coolblue.be/500x500/products/1904275"
+      ],
+      "rating": 8.7,
+      "region": "be",
+      "currency": "EUR",
+      "language": "nl",
+      "image_url": "https://image.coolblue.be/transparent/max/320xauto/products/1904275",
+      "highlights": [
+        "Over ear",
+        "30 uur batterijduur"
+      ],
+      "product_id": "924585",
+      "availability": "in_stock",
+      "pickup_label": "Nog sneller op te halen in 6 Coolblue-winkels",
+      "review_count": 406,
+      "included_note": "Geen oplader meegeleverd",
+      "price_display": "259,00 €"
     }
   ],
   "pagination": {
-    "next": "https://www.coolblue.be/nl/kabels/oplaadkabels/usb-c-kabels/usb-c-naar-usb-c-kabels?pagina=2",
+    "next": null,
     "page": 1,
-    "per_page": 22,
-    "total_pages": 2,
-    "total_results": null
+    "per_page": 20,
+    "total_pages": 1,
+    "total_results": 20
   }
 }
 ```
@@ -382,11 +417,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards: product_id, sku, name, url, image_url, images, price, price_display, currency, availability, rating (out of 10), review_count, highlights, region |
 | `results[].sku` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
-| `results[].price` | number |  |
+| `results[].price` | integer |  |
 | `results[].images` | string[] |  |
 | `results[].rating` | number |  |
 | `results[].region` | string |  |
@@ -398,13 +433,15 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].availability` | string |  |
 | `results[].pickup_label` | string |  |
 | `results[].review_count` | integer |  |
+| `results[].included_note` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
-| `pagination.next` | string |  |
+| `results[].second_chance_url` | string |  |
+| `results[].second_chance_label` | string |  |
+| `results[].second_chance_price` | integer |  |
+| `results[].second_chance_price_display` | string |  |
+| `pagination` | object | page, per_page (products returned), total_results, total_pages and next (URL of the following page or null). |
+| `pagination.next` | null |  |
 | `pagination.page` | integer |  |
-| `pagination.per_page` | integer |  |
-| `pagination.total_pages` | integer |  |
-| `pagination.total_results` | null |  |
 
 ## Code examples in other languages
 
@@ -433,7 +470,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Coolblue plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Coolblue plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=coolblue-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -449,7 +486,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/coolblue/product` **100**, `/v2/coolblue/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/coolblue/product` **100**, `/v2/coolblue/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=coolblue-scraper) for plans.
 
 ### What data does the Coolblue API return?
 
@@ -496,20 +533,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=coolblue-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=coolblue-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=coolblue-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=coolblue-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Coolblue is a trademark of its respective owner. This repository is not affiliated with or endorsed by Coolblue. Examples are released under the MIT license.</sub>

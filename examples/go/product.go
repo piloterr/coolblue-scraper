@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.coolblue.be/nl/product/905648/sony-wh-1000xm5-zwart.html")
+	params.Set("query", "https://www.coolblue.nl/product/954607/philips-airfryer-xl-3000-serie-na332-00.html")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/coolblue/product?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
